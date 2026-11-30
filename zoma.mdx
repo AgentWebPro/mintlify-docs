@@ -1,13 +1,15 @@
 ---
-title: "Zoma"
-sidebarTitle: "Zoma"
-description: "Use Zoma to let your own AI agent (Claude Code, Codex, or any MCP client) read and change your Meta ads through AgentWeb, with previews and approval on every change."
+title: "ZomaMCP"
+sidebarTitle: "Zoma (ZomaMCP)"
+description: "Zoma (ZomaMCP) by AgentWeb is an MCP server that lets Claude, ChatGPT, Codex and Cursor plan, launch and report on Meta, Google and X ads. Nothing spends until you approve."
 icon: "plug"
 ---
 
-Zoma is a set of AgentWeb tools that your own AI agent calls to work with Meta Ads. You connect it to Claude Code, Codex, or any client that supports MCP (Model Context Protocol). Your agent can then read campaign performance, upload creatives, and create or update campaigns, ad sets, and ads in your Meta ad account.
+Zoma (ZomaMCP) by AgentWeb is an MCP server that lets Claude, ChatGPT, Codex and Cursor plan, launch and report on Meta, Google and X ads. Nothing spends until you approve.
 
-Zoma runs on the same Meta connection and safety checks Emma uses. You do not need the Customer Portal or Agent Mode to use it.
+You connect Zoma to Claude, ChatGPT, Codex, Cursor, or any client that supports MCP (Model Context Protocol). Your agent can then report on performance, upload your own images and videos, and create or change campaigns on Meta, Google and X. Every change is previewed first and waits for your approval.
+
+Zoma runs on the same ad connections and safety checks Emma uses. You do not need the Customer Portal or Agent Mode to use it. Zoma is not affiliated with Meta, Google, X, or the unrelated company at zoma.ai.
 
 | | |
 |---|---|
@@ -22,9 +24,11 @@ Zoma runs on the same Meta connection and safety checks Emma uses. You do not ne
 | Reads | List campaigns, pull metrics and insights, list ad sets, ads, creatives, Pages and datasets, preview creatives, search targeting, check dataset match quality |
 | Creatives | Upload images and videos from your computer or a public URL, then build ad creatives from them |
 | Writes | Create campaigns, ad sets, and ads. Update an entity's status (`ACTIVE` or `PAUSED`) or its budget |
+| Archive, delete, copy | Archive or delete campaigns, ad sets, and ads (refused while they are spending), or copy them paused |
+| Custom audiences | Create customer-list, website, and lookalike audiences, add or remove people, and exclude existing customers from ad sets |
+| Google Ads | Reporting, plus budgets, campaigns, ad groups, keywords, responsive search ads, and Performance Max. New items start paused |
+| X Ads | Campaigns, line items, and promoted posts, plus stats. New line items start paused |
 | Account | Check setup status and see this month's usage |
-
-Zoma does not delete campaigns, ad sets, or ads, and it does not create or upload custom audiences.
 
 ## Before you begin
 
@@ -32,7 +36,7 @@ You need:
 
 - An AgentWeb account. You can create one during setup.
 - A Meta ad account you can manage. If you don't have one yet, follow [Setting up Meta Ads from scratch](/integrations/meta#setting-up-meta-ads-from-scratch).
-- An agent that supports MCP, such as Claude Code or Codex. Agents without MCP can call Zoma over HTTPS.
+- An agent that supports MCP, such as Claude, ChatGPT, Codex, or Cursor. Agents without MCP can call Zoma over HTTPS.
 
 Reads work without a payment method. Changes to ads need a payment method on file and a connected Meta ad account that granted ads management access. Adding a payment method does not charge you.
 
@@ -41,7 +45,7 @@ Reads work without a payment method. Changes to ads need a payment method on fil
 The fastest path is to ask your agent to do the setup. Your agent starts the flow, sends you links to approve, and registers the MCP server itself. You never copy a token.
 
 <Prompt description="Set up Zoma in your agent" icon="sparkles" actions={["copy"]}>
-  Get me set up with Zoma, AgentWeb's Meta ads tools. Follow the setup guide at
+  Get me set up with ZomaMCP, AgentWeb's ads tools for Meta, Google and X. Follow the setup guide at
   https://api.agentweb.pro/api/meta-toolkit/skill.md. Send me each link I need to open,
   register the MCP server yourself, then call zoma_status to confirm I'm set up.
 </Prompt>
@@ -90,6 +94,8 @@ codex mcp add zoma --url https://api.agentweb.pro/api/meta-toolkit/mcp
 ```
 </CodeGroup>
 
+In Claude, ChatGPT, or Cursor, add a custom connector (remote MCP server) with the URL `https://api.agentweb.pro/api/meta-toolkit/mcp`. You can also use the **Add to Cursor** button on [zomamcp.com](https://www.zomamcp.com).
+
 Then ask your agent to call `zoma_status`. It returns a checklist and a link for the next step. Repeat until it reports that everything is set.
 
 ### Use Zoma without MCP
@@ -134,9 +140,17 @@ If you connected more than one ad account, your agent passes `account_id` to cho
 | `TARGETING` | `SEARCH` | |
 | `DATASET` | `LIST`, `GET_MATCH_QUALITY` | |
 
+## Google Ads
+
+Available when Google Ads is enabled for your account. Your agent can run reporting queries and change budgets, campaigns, ad groups, keywords, and responsive search ads, and build Performance Max campaigns. Changes use the same preview and approval flow as Meta. Keywords, ads, campaigns, and asset groups are created paused, and turning each one on is its own approved change.
+
+## X Ads
+
+Your agent can read and change X campaigns, line items, and promoted posts, and pull stats. On X, budgets are set on line items. New line items are created paused and run for 30 days unless you set an end date.
+
 ## How changes are approved
 
-Every change to a campaign, ad set, or ad takes two calls:
+Every change on Meta, Google, or X takes two calls:
 
 1. Your agent sends the change without `confirm`. Nothing changes in Meta. Zoma returns a preview and a `preview_token`.
 2. Your agent shows you the preview. After you approve, it repeats the same call with `confirm: true` and the `preview_token`. The token works once and expires after 15 minutes.
