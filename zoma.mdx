@@ -38,7 +38,7 @@ You need:
 - A Meta ad account you can manage. If you don't have one yet, follow [Setting up Meta Ads from scratch](/integrations/meta#setting-up-meta-ads-from-scratch).
 - An agent that supports MCP, such as Claude, ChatGPT, Codex, or Cursor. Agents without MCP can call Zoma over HTTPS.
 
-Reads work without a payment method. Changes to ads need a payment method on file and a connected Meta ad account that granted ads management access. Adding a payment method does not charge you.
+Reports and drafts are free. Launching ads needs the Zoma plan: a 7-day trial for $1, then $50/month with 5,000 calls included. Changes to ads also need a connected Meta ad account that granted ads management access.
 
 ## Set up Zoma
 
@@ -57,7 +57,7 @@ The fastest path is to ask your agent to do the setup. Your agent starts the flo
   <Step title="Connect your Meta ad account">
     Your agent sends a Meta link. Sign in to Facebook, grant access, and choose the ad accounts Zoma can use.
   </Step>
-  <Step title="Add a payment method">
+  <Step title="When you launch ads">
     To launch ads, your agent sends a Stripe link to start a 7-day trial for $1, then $50/month. Reports and drafts don't need it.
   </Step>
   <Step title="Confirm">
@@ -224,7 +224,7 @@ curl -s -X POST https://api.agentweb.pro/api/zoma/token/revoke \
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="A change was refused for a missing payment method or Meta connection">
+  <Accordion title="A launch was refused because the Zoma plan isn't started, or a change was refused for a missing Meta connection">
     Ask your agent to call `zoma_status`. It returns the step that is missing and a link to finish it.
   </Accordion>
   <Accordion title="Reads work but changes fail">
