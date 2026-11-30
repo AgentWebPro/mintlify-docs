@@ -121,24 +121,31 @@ curl -s -X POST https://api.agentweb.pro/api/meta-toolkit/tools/<name>/call \
 | `zoma_status` | Account | Check setup and get the next step with a link |
 | `zoma_usage` | Account | See this month's tool calls and writes, with their read-back result |
 | `zoma_prepare_upload` | Creatives | Get a one-time upload command for a file on your computer |
+| `zoma_ads_report` | Read | Spend, impressions, clicks, CTR, CPC, conversions, and ROAS per campaign or for the account |
 | `list_meta_ads_campaigns` | Read | List campaigns in a connected ad account |
 | `get_meta_ads_metrics` | Read | Get metrics for one or more campaigns over 7, 14, 30, or 90 days |
 | `call_meta_ads_insights_api` | Read | Run a custom insights query with fields, breakdowns, and date ranges |
-| `call_meta_marketing_api` | Read and write | Work with campaigns, ad sets, ads, creatives, Pages, targeting, and datasets |
+| `meta_ads_read` | Read | List or get campaigns, ad sets, ads, creatives, Pages, and datasets, preview ads, search targeting, check match quality |
+| `meta_ads_write` | Write | Create, update, or copy campaigns, ad sets, and ads, and upload and build creatives |
+| `meta_ads_delete` | Write | Archive or delete campaigns, ad sets, and ads |
+| `ads_get_datasets`, `ads_get_dataset_details`, `ads_get_dataset_stats`, `ads_pixel_event_read`, `ads_get_customconversions` | Read | Check pixels (datasets), their events and stats, and custom conversions |
+| `zoma_audiences_read`, `zoma_audiences_write`, `zoma_audiences_delete` | Read and write | List, create, update, fill, and delete custom audiences, and exclude existing customers |
+| `google_ads_read`, `google_ads_write`, `google_ads_remove` | Read and write | Google Ads reporting and changes (when Google Ads is enabled) |
+| `x_ads_read`, `x_ads_write` | Read and write | X Ads reads, stats, and changes (when X Ads is enabled) |
 
-If you connected more than one ad account, your agent passes `account_id` to choose one.
+If you connected more than one ad account, your agent passes `account_id` to choose one. Older clients may still call `call_meta_marketing_api`; it keeps working and maps to `meta_ads_read`, `meta_ads_write`, and `meta_ads_delete`.
 
-### `call_meta_marketing_api` actions
+### Meta actions
 
-| Entity | Read actions | Write actions |
-|---|---|---|
-| `CAMPAIGN` | `LIST` | `CREATE`, `UPDATE` (status or budget) |
-| `AD_SET` | `LIST` | `CREATE`, `UPDATE` (status or budget) |
-| `AD` | `LIST`, `PREVIEW` | `CREATE`, `UPDATE` (status) |
-| `AD_CREATIVE` | `LIST`, `GET`, `PREVIEW` | `UPLOAD_IMAGE`, `UPLOAD_VIDEO`, `CREATE` |
-| `PAGE` | `LIST` | |
-| `TARGETING` | `SEARCH` | |
-| `DATASET` | `LIST`, `GET_MATCH_QUALITY` | |
+| Entity | `meta_ads_read` | `meta_ads_write` | `meta_ads_delete` |
+|---|---|---|---|
+| `CAMPAIGN` | `LIST` | `CREATE`, `UPDATE`, `COPY` | `ARCHIVE`, `DELETE` |
+| `AD_SET` | `LIST` | `CREATE`, `UPDATE`, `COPY` | `ARCHIVE`, `DELETE` |
+| `AD` | `LIST`, `PREVIEW` | `CREATE`, `UPDATE`, `COPY` | `ARCHIVE`, `DELETE` |
+| `AD_CREATIVE` | `LIST`, `GET`, `PREVIEW` | `UPLOAD_IMAGE`, `UPLOAD_VIDEO`, `CREATE`, `BULK_CREATE` | |
+| `PAGE` | `LIST` | | |
+| `TARGETING` | `SEARCH` | | |
+| `DATASET` | `LIST`, `GET_MATCH_QUALITY` | | |
 
 ## Google Ads
 
@@ -175,7 +182,7 @@ Use this when you made images or videos elsewhere, such as Higgsfield, Midjourne
     If the file already has a public `https` URL, use that URL. If it's on your computer, your agent calls `zoma_prepare_upload` with the file name and runs the returned upload command. The upload link lasts 15 minutes.
   </Step>
   <Step title="Upload it to your ad account">
-    Your agent calls `AD_CREATIVE` `UPLOAD_IMAGE` (returns an `image_hash`) or `UPLOAD_VIDEO` (returns a `video_id` and `thumbnail_url` after Meta processes the video).
+    Your agent calls `meta_ads_write` with `AD_CREATIVE` `UPLOAD_IMAGE` (returns an `image_hash`) or `UPLOAD_VIDEO` (returns a `video_id` and `thumbnail_url` after Meta processes the video).
   </Step>
   <Step title="Build the creative">
     Your agent calls `AD_CREATIVE` `CREATE` with a name, your Page, primary text, headline, link, an optional call to action, and the image or video.
