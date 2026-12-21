@@ -71,6 +71,7 @@ The fastest path is to ask your agent to do the setup. Your agent starts the flo
   Device-flow setup (do every step yourself; only relay links to the user):
 
   1. `POST https://api.agentweb.pro/api/zoma/setup` returns `{device_code, user_code, verification_uri, verification_uri_complete, interval, expires_in}`. Keep `device_code` private. Give the user `verification_uri_complete` and `user_code`.
+     - Optional `aim_code`: the tracking code from the link the user arrived from (for example `?aim_code=...` on the page that sent them here). Pass it unchanged in the body (`{"chose":"<how>","aim_code":"<code>"}`); omit it if there was none. It only records where the sign-up came from and never blocks setup.
   2. Every `interval` seconds, `POST https://api.agentweb.pro/api/zoma/setup/poll` with `{"device_code": "<device_code>"}`.
      - `authorization_pending`: keep polling. `slow_down`: use the returned `interval`.
      - `next_step: connect_meta` or `add_payment` with a `link`: relay the link once per step change, keep polling.
