@@ -28,6 +28,7 @@ Zoma runs on the same ad connections and safety checks Emma uses. You do not nee
 | Writes | Create campaigns, ad sets, and ads. Update an entity's status (`ACTIVE` or `PAUSED`) or its budget |
 | Archive, delete, copy | Archive or delete campaigns, ad sets, and ads (refused while they are spending), or copy them paused |
 | Custom audiences | Create customer-list, website, and lookalike audiences, add or remove people, and exclude existing customers from ad sets |
+| Product catalogs | Create and manage Meta product catalogs: products, product sets, feeds, and pixel connections. See why products are rejected or missing. Works in Claude Code, Codex, Cursor, and VS Code; coming soon to ChatGPT and the Claude app. Building the catalog ad itself is not available yet; create it in Meta Ads Manager |
 | Google Ads | Reporting, plus budgets, campaigns, ad groups, keywords, responsive search ads, and Performance Max. New items start paused |
 | X Ads | Campaigns, line items, and promoted posts, plus stats. New line items start paused |
 | Account | Check setup status and see this month's usage |
@@ -133,6 +134,7 @@ curl -s -X POST https://api.agentweb.pro/api/meta-toolkit/tools/<name>/call \
 | `meta_ads_delete` | Write | Archive or delete campaigns, ad sets, and ads |
 | `ads_get_datasets`, `ads_get_dataset_details`, `ads_get_dataset_stats`, `ads_pixel_event_read`, `ads_get_customconversions` | Read | Check pixels (datasets), their events and stats, and custom conversions |
 | `zoma_audiences_read`, `zoma_audiences_write`, `zoma_audiences_delete` | Read and write | List, create, update, fill, and delete custom audiences, and exclude existing customers |
+| `meta_list_catalogs`, `meta_get_catalog_diagnostics`, `meta_product_set_create`, and more | Read and write | List, create, and change product catalogs, products, product sets, feeds, and pixel connections |
 | `google_ads_read`, `google_ads_write`, `google_ads_remove` | Read and write | Google Ads reporting and changes (when Google Ads is enabled) |
 | `x_ads_read`, `x_ads_write` | Read and write | X Ads reads, stats, and changes (when X Ads is enabled) |
 
