@@ -162,7 +162,7 @@ Your agent can read and change X campaigns, line items, and promoted posts, and 
 
 ## How changes are approved
 
-Every change on Meta, Google, or X takes two calls:
+Every change to campaigns, ads, budgets, audiences, and catalogs takes two calls. Uploading files and building creatives takes one, because they can't spend anything:
 
 1. Your agent sends the change without `confirm`. Nothing changes in Meta. Zoma returns a preview and a `preview_token`.
 2. Your agent shows you the preview. After you approve, it repeats the same call with `confirm: true` and the `preview_token`. The token works once and expires after 15 minutes.
@@ -174,7 +174,8 @@ Zoma also applies these rules:
 - New campaigns, ad sets, and ads are always created paused.
 - Turning something on is a separate change with its own preview. It can't be combined with a budget change.
 - Creating a campaign requires an explicit objective, such as `OUTCOME_LEADS` or `OUTCOME_SALES`. Meta does not let you change it later.
-- Budgets are in major units of the ad account's currency. `50` means $50.00 in a USD account. The preview shows the converted amount.
+- Budgets are in major units of the ad account's currency. `50` means $50.00 in a USD account. The preview shows the converted amount. Product prices in catalog tools are different: whole numbers in minor units, so `1299` means $12.99.
+- Deleting a product catalog, product set, or feed can't be undone. A feed rule can't be removed on its own; deleting the whole feed removes it.
 - Unusually large budget changes, launches without tracking in place, and rapid repeated edits are checked or blocked, the same way they are for Emma.
 - A change is done only when the result says `verification: CONFIRMED`. Zoma reads the entity back from Meta to check. `UNCONFIRMED` or `MISMATCH` means the change may not have applied as intended.
 
