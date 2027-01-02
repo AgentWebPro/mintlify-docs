@@ -76,12 +76,25 @@ The following properties exist on the key record but have no control in the port
 
 | Property | Description |
 |---|---|
-| `scopes` | Recorded on the key and returned by the API, but not enforced. Defaults to `["tools:read", "tools:execute"]`. |
+| `scopes` | What the key may do. See [Limit what a key can do](#limit-what-a-key-can-do). Must not be empty. Defaults to `["tools:read", "tools:execute"]`. |
 | `rateLimitPerMin` | Per-key request limit for MCP requests, applied over a rolling 60-second window. Defaults to `60`. |
 | `expiresAt` | Optional expiration timestamp. Once it has passed, the key is rejected. |
 
+### Limit what a key can do
+
+AgentWeb checks the key's scopes on every tool call.
+
+| Scope | What the key can call |
+|---|---|
+| `tools:read` | Tools that only read data. |
+| `tools:execute` | Read and write tools. |
+
+A few sensitive tools, such as reading your email, need their own scope. `tools:execute` does not include it.
+
+To create a read-only key, send `"scopes": ["tools:read"]`. If that key calls a write tool, AgentWeb returns `403` with JSON-RPC error `-32003`. The message names the missing scope.
+
 <Warning>
-  **Scopes are not a permission boundary.** AgentWeb stores the `scopes` array on the key and returns it from the API, but no code path reads it when deciding whether to serve a request. A key created with narrow scopes — or with an empty array — has exactly the same access as any other key on your account. Do not use scopes to restrict what a key can reach. Treat every API key as full access to your account, and limit exposure by issuing separate keys per client and revoking the ones you no longer need.
+  A key created without `scopes`, which includes every key created in the portal, can read and write. A read-only key can still read data across your account. Issue a separate key per client and revoke the ones you no longer need.
 </Warning>
 
 ## List your keys
